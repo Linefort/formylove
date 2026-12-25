@@ -1,0 +1,2757 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#070709" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Настяшечка — Sony Cyber-shot DSC-W310</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --bg: #070709;
+      --surface: rgba(235, 234, 230, 0.022);
+      --surface-2: rgba(235, 234, 230, 0.036);
+      --line: rgba(235, 234, 230, 0.09);
+      --line-strong: rgba(235, 234, 230, 0.19);
+      --ink: #ebeae6;
+      --ink-mid: #b6b5b0;
+      --ink-dim: #8a8a8e;
+      --tungsten: #d8b878;
+      --tungsten-glow: rgba(216, 184, 120, 0.22);
+      --af-green: #69b583;
+      --red: #d94a38;
+      --serif: 'Cormorant Garamond', Georgia, serif;
+      --sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --scroll-progress: 0;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-snap-type: y proximity;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    html::-webkit-scrollbar,
+    body::-webkit-scrollbar {
+      display: none;
+    }
+
+    body {
+      min-height: 100svh;
+      background: var(--bg);
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Multi-layer living starry sky */
+    #sky {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* Fine analog grain */
+    .grain {
+      position: fixed;
+      inset: -32px;
+      z-index: 1;
+      pointer-events: none;
+      opacity: 0.032;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.92' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+      background-size: 200px 200px;
+    }
+
+    /* Top hairline scroll progress */
+    .progress-rail {
+      position: fixed;
+      top: env(safe-area-inset-top);
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: rgba(235, 234, 230, 0.05);
+      z-index: 50;
+      pointer-events: none;
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 100%;
+      background: linear-gradient(90deg, rgba(216, 184, 120, 0.35), var(--tungsten));
+      transform-origin: left center;
+      transform: scaleX(var(--scroll-progress));
+    }
+
+    /* Subtle frame counter (fixed bottom-right when scrolling) */
+    .hud-counter {
+      position: fixed;
+      right: 16px;
+      bottom: calc(12px + env(safe-area-inset-bottom));
+      font-family: var(--mono);
+      font-size: 9px;
+      letter-spacing: 0.16em;
+      color: rgba(235, 234, 230, 0.44);
+      z-index: 40;
+      pointer-events: none;
+      transition: opacity 0.4s ease;
+    }
+
+    .hud-counter.hide-hero {
+      opacity: 0;
+    }
+
+    /* Xenon flash overlay */
+    #flash {
+      position: fixed;
+      inset: 0;
+      background: #f9f6ee;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 9999;
+    }
+
+    #flash.fire {
+      animation: xenon 0.62s var(--ease) forwards;
+    }
+
+    @keyframes xenon {
+      0% { opacity: 0; }
+      7% { opacity: 0.96; }
+      21% { opacity: 0.84; }
+      100% { opacity: 0; }
+    }
+
+    /* Column wrapper */
+    main {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 430px;
+      margin: 0 auto;
+    }
+
+    /* Each stage calibrated cleanly to iPhone 13 (390×844) */
+    .stage {
+      min-height: 100svh;
+      scroll-snap-align: start;
+      scroll-snap-stop: normal;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding:
+        calc(32px + env(safe-area-inset-top))
+        18px
+        calc(36px + env(safe-area-inset-bottom));
+      position: relative;
+    }
+
+    /* Scroll-driven hairline rule drawing */
+    .draw-rule {
+      height: 1px;
+      width: 100%;
+      background: var(--line);
+      transform-origin: left center;
+      transform: scaleX(0);
+      transition: transform 0.95s var(--ease);
+    }
+
+    .stage.in .draw-rule {
+      transform: scaleX(1);
+    }
+
+    /* Subtle content fade/lift */
+    .fade-item {
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity 0.72s var(--ease), transform 0.72s var(--ease);
+    }
+
+    .stage.in .fade-item {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .stage.in .fade-item.d1 { transition-delay: 0.08s; }
+    .stage.in .fade-item.d2 { transition-delay: 0.18s; }
+    .stage.in .fade-item.d3 { transition-delay: 0.28s; }
+    .stage.in .fade-item.d4 { transition-delay: 0.38s; }
+
+    /* Constellation SVG drawing states */
+    .constellation-svg path.draw-stroke {
+      transition: stroke-dashoffset 1.35s var(--ease);
+    }
+
+    .constellation-svg path.guide-link {
+      opacity: 0;
+      transition: opacity 1s ease 0.75s;
+    }
+
+    .stage.in .constellation-svg path.guide-link {
+      opacity: 0.45;
+    }
+
+    .constellation-svg circle.star-node {
+      transform-box: fill-box;
+      transform-origin: center;
+      transform: scale(0);
+      opacity: 0;
+      transition: transform 0.55s var(--ease), opacity 0.55s ease;
+    }
+
+    .stage.in .constellation-svg circle.star-node {
+      transform: scale(1);
+      opacity: 1;
+    }
+
+    .stage.in .constellation-svg circle.star-node:nth-of-type(2n) { transition-delay: 0.65s; }
+    .stage.in .constellation-svg circle.star-node:nth-of-type(2n+1) { transition-delay: 0.85s; }
+
+    .shimmer circle.star-node {
+      animation: nodeTwinkle 0.65s ease;
+    }
+
+    @keyframes nodeTwinkle {
+      0% { transform: scale(1); opacity: 1; }
+      45% { transform: scale(2.1); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    .label-mono {
+      font-family: var(--mono);
+      font-size: 9.5px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--ink-dim);
+      font-weight: 400;
+    }
+
+    .stage-title {
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: 29px;
+      line-height: 1.08;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+    }
+
+    /* ========================================
+       STAGE 1 — HERO VIEWFINDER
+    ======================================== */
+    .hero {
+      justify-content: space-between;
+      padding-top: calc(26px + env(safe-area-inset-top));
+      padding-bottom: calc(26px + env(safe-area-inset-bottom));
+    }
+
+    .crop {
+      position: absolute;
+      width: 15px;
+      height: 15px;
+      border-color: rgba(235, 234, 230, 0.34);
+      border-style: solid;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.8s ease, transform 0.8s var(--ease);
+    }
+    .c-tl { top: calc(18px + env(safe-area-inset-top)); left: 16px; border-width: 1px 0 0 1px; transform: translate(8px, 8px); }
+    .c-tr { top: calc(18px + env(safe-area-inset-top)); right: 16px; border-width: 1px 1px 0 0; transform: translate(-8px, 8px); }
+    .c-bl { bottom: calc(18px + env(safe-area-inset-bottom)); left: 16px; border-width: 0 0 1px 1px; transform: translate(8px, -8px); }
+    .c-br { bottom: calc(18px + env(safe-area-inset-bottom)); right: 16px; border-width: 0 1px 1px 0; transform: translate(-8px, -8px); }
+
+    .hero.in .crop {
+      opacity: 1;
+      transform: translate(0, 0);
+    }
+
+    .vf-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 4px 12px 0;
+      font-family: var(--mono);
+      font-size: 9.5px;
+      letter-spacing: 0.12em;
+      color: var(--ink-dim);
+    }
+
+    .rec {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--ink);
+    }
+
+    .rec-led {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--red);
+      box-shadow: 0 0 6px rgba(217, 74, 56, 0.55);
+      animation: ledBlink 1.5s steps(2, start) infinite;
+    }
+
+    @keyframes ledBlink {
+      0%, 55% { opacity: 1; }
+      56%, 100% { opacity: 0.18; }
+    }
+
+    .bat {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--ink-mid);
+    }
+
+    .bat-shell {
+      width: 20px;
+      height: 9px;
+      border: 1px solid rgba(235, 234, 230, 0.55);
+      padding: 1.5px;
+      position: relative;
+      display: flex;
+    }
+
+    .bat-shell::after {
+      content: '';
+      position: absolute;
+      right: -2.5px;
+      top: 2px;
+      width: 1.5px;
+      height: 3.5px;
+      background: rgba(235, 234, 230, 0.55);
+    }
+
+    .bat-core {
+      width: 100%;
+      height: 100%;
+      background: var(--ink);
+    }
+
+    .hero-center {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 20px;
+      padding: 12px 0;
+    }
+
+    .hero-cat-btn {
+      appearance: none;
+      background: transparent;
+      border: 0;
+      padding: 4px;
+      cursor: pointer;
+    }
+
+    .hero-cat-svg {
+      width: 186px;
+      height: 126px;
+      filter: drop-shadow(0 0 12px rgba(216, 184, 120, 0.16));
+    }
+
+    .hero-kicker {
+      font-family: var(--mono);
+      font-size: 9.5px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--tungsten);
+    }
+
+    .hero-title {
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: clamp(40px, 11.4vw, 48px);
+      line-height: 1.04;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    .hero-title em {
+      display: block;
+      font-style: italic;
+      opacity: 0.92;
+    }
+
+    .hero-sub {
+      max-width: 292px;
+      font-size: 13.5px;
+      font-weight: 300;
+      line-height: 1.62;
+      color: var(--ink-mid);
+    }
+
+    .vf-bottom {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding: 0 12px;
+    }
+
+    .vf-bottom-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 10px;
+      font-family: var(--mono);
+      font-size: 9.5px;
+      letter-spacing: 0.1em;
+      color: var(--ink-dim);
+    }
+
+    .vf-bottom-row .gold {
+      color: var(--tungsten);
+    }
+
+    .scroll-cue {
+      align-self: center;
+      text-decoration: none;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--mono);
+      font-size: 8.5px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--ink-dim);
+    }
+
+    .scroll-stem {
+      width: 1px;
+      height: 18px;
+      background: linear-gradient(to bottom, rgba(216, 184, 120, 0.72), transparent);
+      animation: stemBreath 2.1s ease-in-out infinite;
+    }
+
+    @keyframes stemBreath {
+      0%, 100% { transform: scaleY(0.7); opacity: 0.45; }
+      50% { transform: scaleY(1.1); opacity: 1; }
+    }
+
+    /* ========================================
+       STAGE 2 — ARCHIVAL VOUCHER & PEN SIGNATURE
+    ======================================== */
+    .voucher-stage {
+      gap: 14px;
+    }
+
+    .voucher-header-block {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      padding: 0 2px;
+    }
+
+    .voucher-wrap {
+      position: relative;
+      padding-top: 14px;
+    }
+
+    .sleeping-cat-svg {
+      position: absolute;
+      top: -12px;
+      right: 14px;
+      width: 82px;
+      height: 36px;
+      pointer-events: none;
+      z-index: 3;
+      filter: drop-shadow(0 0 8px rgba(216, 184, 120, 0.2));
+    }
+
+    .voucher {
+      background: rgba(11, 11, 14, 0.72);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      overflow: hidden;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+
+    .v-head {
+      padding: 12px 15px;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      border-bottom: 1px solid var(--line);
+      font-family: var(--mono);
+      font-size: 9px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-mid);
+    }
+
+    .v-row {
+      display: grid;
+      grid-template-columns: 102px 1fr;
+      gap: 10px;
+      padding: 11px 15px;
+      align-items: baseline;
+      position: relative;
+    }
+
+    .v-row::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 1px;
+      background: var(--line);
+      transform-origin: left center;
+      transform: scaleX(0);
+      transition: transform 0.85s var(--ease);
+    }
+
+    .stage.in .v-row::after { transform: scaleX(1); }
+    .stage.in .v-row:nth-child(2)::after { transition-delay: 0.12s; }
+    .stage.in .v-row:nth-child(3)::after { transition-delay: 0.22s; }
+    .stage.in .v-row:nth-child(4)::after { transition-delay: 0.32s; }
+    .stage.in .v-row:nth-child(5)::after { transition-delay: 0.42s; }
+    .stage.in .v-row:nth-child(6)::after { transition-delay: 0.52s; }
+    .stage.in .v-row:nth-child(7)::after { transition-delay: 0.62s; }
+
+    .v-k {
+      font-family: var(--mono);
+      font-size: 9px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink-dim);
+    }
+
+    .v-v {
+      font-size: 13px;
+      font-weight: 400;
+      line-height: 1.4;
+      color: var(--ink);
+    }
+
+    .v-v.italic {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 16.5px;
+      line-height: 1.28;
+    }
+
+    /* Pen Signature Block */
+    .sig-area {
+      padding: 14px 15px 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .sig-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .sig-canvas-box {
+      position: relative;
+      height: 76px;
+      border-bottom: 1px solid rgba(235, 234, 230, 0.22);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      overflow: visible;
+    }
+
+    .sig-x-mark {
+      position: absolute;
+      left: 2px;
+      bottom: 8px;
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 15px;
+      color: var(--ink-dim);
+      opacity: 0.55;
+      pointer-events: none;
+    }
+
+    .sig-svg {
+      width: 100%;
+      max-width: 300px;
+      height: 68px;
+      overflow: visible;
+    }
+
+    .sig-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      min-height: 38px;
+    }
+
+    .hairline-btn {
+      appearance: none;
+      background: transparent;
+      border: 1px solid var(--line-strong);
+      border-radius: 4px;
+      color: var(--ink);
+      font-family: var(--mono);
+      font-size: 9.5px;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      padding: 10px 14px;
+      min-height: 38px;
+      cursor: pointer;
+      transition: border-color 0.22s ease, background 0.22s ease, transform 0.14s ease;
+    }
+
+    .hairline-btn:active {
+      transform: scale(0.97);
+    }
+
+    .hairline-btn.accent {
+      border-color: rgba(216, 184, 120, 0.45);
+      color: var(--tungsten);
+    }
+
+    .ink-stamp {
+      font-family: var(--mono);
+      font-size: 8px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      line-height: 1.4;
+      text-align: center;
+      color: var(--red);
+      border: 1px solid rgba(217, 74, 56, 0.72);
+      padding: 5px 8px;
+      border-radius: 2px;
+      opacity: 0;
+      transform: rotate(-5deg) scale(0.88);
+      transition: opacity 0.32s var(--ease), transform 0.32s var(--ease);
+      pointer-events: none;
+    }
+
+    .ink-stamp.show {
+      opacity: 0.92;
+      transform: rotate(-4deg) scale(1);
+    }
+
+    /* ========================================
+       STAGE 3 — SONY CONTROL DECK
+    ======================================== */
+    .deck-stage {
+      gap: 16px;
+    }
+
+    .deck {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .mod {
+      padding: 15px 2px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: background 0.35s ease, box-shadow 0.35s ease, padding 0.25s ease, margin 0.25s ease;
+    }
+
+    .mod::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 1px;
+      background: var(--line);
+      transform-origin: left center;
+      transform: scaleX(0);
+      transition: transform 0.8s var(--ease);
+    }
+
+    .stage.in .mod::after { transform: scaleX(1); }
+    .stage.in .mod:nth-child(1)::after { transition-delay: 0.1s; }
+    .stage.in .mod:nth-child(2)::after { transition-delay: 0.2s; }
+    .stage.in .mod:nth-child(3)::after { transition-delay: 0.3s; }
+    .stage.in .mod:nth-child(4)::after { transition-delay: 0.4s; }
+
+    .mod.flash-lit {
+      padding-left: 11px;
+      padding-right: 11px;
+      margin: 0 -9px;
+      border-radius: 0 5px 5px 0;
+      background: linear-gradient(90deg, rgba(216, 184, 120, 0.11) 0%, rgba(216, 184, 120, 0.025) 75%, transparent 100%);
+      box-shadow: inset 2px 0 0 var(--tungsten);
+    }
+
+    .mod.flash-lit::after {
+      background: rgba(216, 184, 120, 0.2);
+    }
+
+    .mod-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .mod-head {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .mod-icon {
+      width: 14px;
+      height: 14px;
+      color: var(--ink-dim);
+      flex-shrink: 0;
+      transition: color 0.3s ease;
+    }
+
+    .mod.flash-lit .mod-icon {
+      color: var(--tungsten);
+    }
+
+    .mod-name {
+      font-size: 14.5px;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+    }
+
+    .mod-code {
+      font-family: var(--mono);
+      font-size: 8.5px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-dim);
+    }
+
+    .mod-desc {
+      font-size: 12.5px;
+      font-weight: 300;
+      line-height: 1.56;
+      color: var(--ink-mid);
+      padding-left: 22px;
+    }
+
+    /* Hardware toggle */
+    .hw-switch {
+      appearance: none;
+      width: 44px;
+      height: 24px;
+      border-radius: 999px;
+      border: 1px solid var(--line-strong);
+      background: transparent;
+      position: relative;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: border-color 0.25s ease, background 0.25s ease;
+    }
+
+    .hw-switch::after {
+      content: '';
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--ink-dim);
+      transition: transform 0.25s var(--ease), background 0.25s ease;
+    }
+
+    .hw-switch[aria-checked='true'] {
+      border-color: var(--tungsten);
+      background: rgba(216, 184, 120, 0.14);
+    }
+
+    .hw-switch[aria-checked='true']::after {
+      transform: translateX(20px);
+      background: var(--tungsten);
+    }
+
+    .led-pair {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .tiny-led {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: rgba(235, 234, 230, 0.16);
+      transition: background 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .mod.power-on .tiny-led.green {
+      background: var(--af-green);
+      box-shadow: 0 0 7px rgba(105, 181, 131, 0.72);
+    }
+
+    .mod.flash-lit .tiny-led.amber {
+      background: var(--tungsten);
+      box-shadow: 0 0 8px rgba(216, 184, 120, 0.85);
+    }
+
+    /* Authentic Sony Cyber-shot Filled Zoom Bar */
+    .sony-zoom-osd {
+      padding-left: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .sony-zoom-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .sony-z-btn {
+      appearance: none;
+      background: rgba(235, 234, 230, 0.03);
+      border: 1px solid var(--line-strong);
+      border-radius: 3px;
+      color: var(--ink);
+      font-family: var(--mono);
+      font-size: 10px;
+      font-weight: 500;
+      width: 28px;
+      height: 26px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      user-select: none;
+      touch-action: manipulation;
+      transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+    }
+
+    .sony-z-btn:active {
+      background: rgba(216, 184, 120, 0.22);
+      border-color: var(--tungsten);
+      color: var(--tungsten);
+    }
+
+    .sony-z-track {
+      flex: 1;
+      height: 20px;
+      border: 1px solid rgba(235, 234, 230, 0.3);
+      border-radius: 2px;
+      padding: 2.5px;
+      background: rgba(10, 10, 13, 0.9);
+      position: relative;
+      display: flex;
+      align-items: center;
+      cursor: pointer;
+      touch-action: none;
+    }
+
+    .sony-z-fill {
+      height: 100%;
+      width: 12%;
+      background: repeating-linear-gradient(
+        90deg,
+        var(--ink) 0px,
+        var(--ink) 5px,
+        transparent 5px,
+        transparent 7px
+      );
+      border-radius: 0.5px;
+      transition: width 0.12s linear;
+      position: relative;
+    }
+
+    .sony-z-fill::after {
+      content: '';
+      position: absolute;
+      right: -1px;
+      top: -1px;
+      bottom: -1px;
+      width: 2px;
+      background: var(--tungsten);
+      box-shadow: 0 0 6px rgba(216, 184, 120, 0.75);
+    }
+
+    .sony-z-meta {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--mono);
+      font-size: 9px;
+      letter-spacing: 0.1em;
+      color: var(--ink-dim);
+    }
+
+    .sony-z-meta .val {
+      color: var(--tungsten);
+    }
+
+    .spec-pill {
+      font-family: var(--mono);
+      font-size: 8.5px;
+      letter-spacing: 0.12em;
+      color: var(--ink-dim);
+      border: 1px solid var(--line);
+      padding: 4px 7px;
+      border-radius: 3px;
+      white-space: nowrap;
+    }
+
+    /* ========================================
+       STAGE 4 — SHUTTER & DARKROOM PRINT
+    ======================================== */
+    .shutter-stage {
+      align-items: center;
+      text-align: center;
+      gap: 18px;
+    }
+
+    .shutter-sub {
+      font-size: 13px;
+      font-weight: 300;
+      line-height: 1.58;
+      color: var(--ink-dim);
+      max-width: 296px;
+    }
+
+    .shutter-assembly {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      position: relative;
+    }
+
+    .af-indicator {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: rgba(235, 234, 230, 0.14);
+      transition: background 0.12s ease, box-shadow 0.12s ease;
+    }
+
+    .af-indicator.locked {
+      background: var(--af-green);
+      box-shadow: 0 0 10px rgba(105, 181, 131, 0.9);
+    }
+
+    .shutter-btn {
+      appearance: none;
+      width: 90px;
+      height: 90px;
+      border-radius: 50%;
+      border: 1px solid rgba(235, 234, 230, 0.28);
+      background:
+        conic-gradient(
+          from 14deg,
+          #2c2c30,
+          #9f9ea3 48deg,
+          #35353a 112deg,
+          #cfcec9 168deg,
+          #2e2e32 232deg,
+          #a7a6a1 296deg,
+          #2c2c30 360deg
+        );
+      box-shadow:
+        0 12px 30px rgba(0, 0, 0, 0.7),
+        0 0 0 5px rgba(235, 234, 230, 0.03),
+        0 0 0 6px rgba(235, 234, 230, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.12s var(--ease);
+    }
+
+    .shutter-btn::before {
+      content: '';
+      width: 66px;
+      height: 66px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 34% 28%, #e9e8e3 0%, #9f9e99 54%, #5d5d61 100%);
+      border: 1px solid rgba(0, 0, 0, 0.36);
+      box-shadow: inset 0 1.5px 4px rgba(255, 255, 255, 0.52), inset 0 -3px 6px rgba(0, 0, 0, 0.32);
+      transition: transform 0.12s var(--ease);
+    }
+
+    .shutter-btn:active {
+      transform: scale(0.93);
+    }
+
+    .shutter-btn:active::before {
+      transform: scale(0.95);
+    }
+
+    .print-slot {
+      width: 100%;
+    }
+
+    .print-card {
+      background: #0c0c0f;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 10px 10px 15px;
+      text-align: left;
+    }
+
+    .print-card.develop .print-media {
+      animation: develop 0.9s var(--ease) forwards;
+    }
+
+    @keyframes develop {
+      0% { filter: brightness(1.5) contrast(0.82) blur(4px); opacity: 0.28; }
+      100% { filter: brightness(1) contrast(1) blur(0); opacity: 1; }
+    }
+
+    .print-media {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      background: #09090c;
+      overflow: hidden;
+      border-radius: 2px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .print-media::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      box-shadow: inset 0 0 38px rgba(7, 7, 9, 0.34);
+      z-index: 1;
+    }
+
+    .print-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .print-media img[hidden] {
+      display: none;
+    }
+
+    .neg-fallback {
+      position: absolute;
+      inset: 10px;
+      border: 1px dashed rgba(235, 234, 230, 0.13);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-family: var(--mono);
+      font-size: 9px;
+      letter-spacing: 0.15em;
+      color: var(--ink-dim);
+    }
+
+    .date-stamp {
+      position: absolute;
+      right: 10px;
+      bottom: 8px;
+      font-family: var(--mono);
+      font-size: 9.5px;
+      letter-spacing: 0.12em;
+      color: var(--tungsten);
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.95);
+      z-index: 2;
+    }
+
+    .print-info {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--mono);
+      font-size: 9px;
+      letter-spacing: 0.1em;
+      color: var(--ink-dim);
+      margin-top: 9px;
+    }
+
+    .print-note {
+      margin-top: 9px;
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 19px;
+      line-height: 1.35;
+      color: var(--ink);
+      min-height: 52px;
+    }
+
+    /* ========================================
+       STAGE 5 — 35MM CONTACT SHEET
+    ======================================== */
+    .film-stage {
+      gap: 18px;
+    }
+
+    .film-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 10px;
+    }
+
+    .film-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .film-nav-btn {
+      appearance: none;
+      width: 34px;
+      height: 28px;
+      border: 1px solid var(--line-strong);
+      border-radius: 3px;
+      background: rgba(235, 234, 230, 0.025);
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: border-color 0.2s ease, background 0.2s ease, opacity 0.2s ease;
+    }
+
+    .film-nav-btn:hover:not(:disabled) {
+      border-color: var(--tungsten);
+      background: rgba(216, 184, 120, 0.08);
+    }
+
+    .film-nav-btn:disabled {
+      opacity: 0.3;
+      cursor: default;
+    }
+
+    .film-dots {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      margin-top: 2px;
+    }
+
+    .film-dot {
+      appearance: none;
+      background: transparent;
+      border: 1px solid var(--line);
+      border-radius: 2px;
+      color: var(--ink-dim);
+      font-family: var(--mono);
+      font-size: 8.5px;
+      letter-spacing: 0.08em;
+      padding: 4px 7px;
+      cursor: pointer;
+      transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
+    }
+
+    .film-dot:hover {
+      border-color: var(--line-strong);
+      color: var(--ink);
+    }
+
+    .film-dot.active {
+      border-color: var(--tungsten);
+      color: var(--tungsten);
+      background: rgba(216, 184, 120, 0.1);
+    }
+
+    .film-wrapper {
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      padding: 14px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    /* Subtle 35mm sprocket track */
+    .sprockets {
+      height: 7px;
+      width: 100%;
+      background-image: repeating-linear-gradient(
+        90deg,
+        rgba(235, 234, 230, 0.14) 0px,
+        rgba(235, 234, 230, 0.14) 10px,
+        transparent 10px,
+        transparent 22px
+      );
+      border-radius: 1px;
+      opacity: 0.65;
+    }
+
+    .strip-scroll {
+      display: flex;
+      gap: 12px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
+      padding: 2px 0;
+      cursor: grab;
+      user-select: none;
+    }
+
+    .strip-scroll.dragging {
+      cursor: grabbing;
+      scroll-snap-type: none;
+      scroll-behavior: auto;
+    }
+
+    .strip-scroll::-webkit-scrollbar {
+      display: none;
+    }
+
+    .sheet-frame {
+      flex: 0 0 76%;
+      scroll-snap-align: center;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      padding: 8px 8px 11px;
+      background: var(--surface);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      cursor: pointer;
+    }
+
+    .sheet-thumb {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      background: #0a0a0d;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .sheet-thumb::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      box-shadow: inset 0 0 32px rgba(7, 7, 9, 0.32);
+    }
+
+    .sheet-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .sheet-empty {
+      font-family: var(--mono);
+      font-size: 9px;
+      letter-spacing: 0.15em;
+      color: var(--ink-dim);
+      text-align: center;
+      line-height: 1.8;
+    }
+
+    .sheet-meta {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--mono);
+      font-size: 8.5px;
+      letter-spacing: 0.11em;
+      color: var(--ink-dim);
+    }
+
+    .film-hint {
+      font-family: var(--mono);
+      font-size: 9px;
+      letter-spacing: 0.1em;
+      color: var(--ink-dim);
+      line-height: 1.6;
+    }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 9000;
+      background: rgba(7, 7, 9, 0.95);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 18px;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox-box {
+      max-width: 410px;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      align-items: center;
+    }
+
+    .lightbox-box img {
+      width: 100%;
+      max-height: 74svh;
+      object-fit: contain;
+      border: 1px solid var(--line);
+    }
+
+    .lightbox-cap {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 19px;
+      color: var(--ink);
+      text-align: center;
+    }
+
+    .lightbox-bar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    /* ========================================
+       STAGE 6 — LETTER, QUOTE & AUTOGRAPH
+    ======================================== */
+    .finale {
+      align-items: center;
+      text-align: center;
+      gap: 18px;
+    }
+
+    .cat-talisman-btn {
+      appearance: none;
+      background: transparent;
+      border: 0;
+      padding: 4px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .cat-talisman-svg {
+      width: 102px;
+      height: 72px;
+      filter: drop-shadow(0 0 10px rgba(216, 184, 120, 0.18));
+      transition: transform 0.3s var(--ease);
+    }
+
+    .cat-talisman-btn.purring .cat-talisman-svg {
+      transform: scale(1.06);
+    }
+
+    .cat-whisper {
+      min-height: 22px;
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 17px;
+      color: var(--tungsten);
+    }
+
+    .letter-text {
+      font-size: 14px;
+      font-weight: 300;
+      line-height: 1.76;
+      color: var(--ink-mid);
+      max-width: 342px;
+    }
+
+    .quote {
+      padding: 16px 8px;
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 23px;
+      line-height: 1.38;
+      color: var(--ink);
+      max-width: 348px;
+      position: relative;
+    }
+
+    .misha-sig-btn {
+      appearance: none;
+      background: transparent;
+      border: 0;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 8px;
+    }
+
+    .misha-sig-svg {
+      width: 190px;
+      height: 54px;
+      overflow: visible;
+    }
+
+    .colophon {
+      font-family: var(--mono);
+      font-size: 8.5px;
+      letter-spacing: 0.16em;
+      color: var(--ink-dim);
+      opacity: 0.78;
+      line-height: 1.7;
+    }
+
+    /* Keep essential animations active even if OS animation effects are off */
+    #nastya-sig .sig-stroke,
+    #misha-sig .msig-stroke {
+      opacity: 0;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="progress-rail" aria-hidden="true"><div class="progress-bar"></div></div>
+  <div class="hud-counter hide-hero" id="hud-counter" aria-hidden="true">01 / 06</div>
+  <div id="flash" aria-hidden="true"></div>
+
+  <main>
+    <!-- STAGE 1 — HERO VIEWFINDER -->
+    <section class="stage hero" id="s1" data-idx="01" aria-label="Видоискатель Sony Cyber-shot">
+      <span class="crop c-tl"></span>
+      <span class="crop c-tr"></span>
+      <span class="crop c-bl"></span>
+      <span class="crop c-br"></span>
+
+      <div class="vf-top fade-item">
+        <span class="rec"><span class="rec-led"></span>REC</span>
+        <span>1/60 &nbsp;F2.8 &nbsp;ISO 400</span>
+        <span class="bat">
+          <span>100%</span>
+          <span class="bat-shell"><span class="bat-core"></span></span>
+        </span>
+      </div>
+
+      <div class="hero-center">
+        <button class="hero-cat-btn fade-item d1" id="hero-cat-btn" type="button" aria-label="Котик-созвездие">
+          <svg class="hero-cat-svg constellation-svg" viewBox="0 0 220 144" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Distant subtle constellation lines -->
+            <path class="guide-link" d="M22 40 L68 28 M152 28 L198 46 M34 114 L70 96 M150 96 L186 112" stroke="#d8b878" stroke-width="0.7" stroke-dasharray="2 4" />
+            <!-- Continuous cat constellation strokes -->
+            <path class="draw-stroke" d="M70 84 L66 32 L98 58 Q110 53 122 58 L154 32 L150 84" stroke="#ebeae6" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" />
+            <path class="draw-stroke" d="M70 84 C70 112 88 124 110 124 C132 124 150 112 150 84" stroke="#d8b878" stroke-width="1.25" stroke-linecap="round" />
+            <path class="draw-stroke" d="M88 84 Q94 77 100 84" stroke="#ebeae6" stroke-width="1.2" stroke-linecap="round" />
+            <path class="draw-stroke" d="M120 84 Q126 77 132 84" stroke="#ebeae6" stroke-width="1.2" stroke-linecap="round" />
+            <path class="draw-stroke" d="M107.5 94 L112.5 94 L110 98 Z" stroke="#d8b878" stroke-width="1" stroke-linejoin="round" fill="rgba(216,184,120,0.4)" />
+            <path class="draw-stroke" d="M102 103 Q106 107.5 110 102 Q114 107.5 118 103" stroke="#ebeae6" stroke-width="1.15" stroke-linecap="round" />
+            <path class="draw-stroke" d="M48 88 L72 90 M46 98 L70 96" stroke="#ebeae6" stroke-width="0.9" stroke-linecap="round" stroke-opacity="0.45" />
+            <path class="draw-stroke" d="M172 88 L148 90 M174 98 L150 96" stroke="#ebeae6" stroke-width="0.9" stroke-linecap="round" stroke-opacity="0.45" />
+            <!-- Starlight constellation nodes -->
+            <circle class="star-node" cx="66" cy="32" r="2.2" fill="#d8b878" />
+            <circle class="star-node" cx="154" cy="32" r="2.2" fill="#d8b878" />
+            <circle class="star-node" cx="110" cy="54" r="1.7" fill="#ebeae6" />
+            <circle class="star-node" cx="70" cy="84" r="1.6" fill="#ebeae6" />
+            <circle class="star-node" cx="150" cy="84" r="1.6" fill="#ebeae6" />
+            <circle class="star-node" cx="110" cy="124" r="2.2" fill="#d8b878" />
+            <circle class="star-node" cx="22" cy="40" r="1.5" fill="#d8b878" />
+            <circle class="star-node" cx="198" cy="46" r="1.5" fill="#ebeae6" />
+            <circle class="star-node" cx="34" cy="114" r="1.3" fill="#ebeae6" />
+            <circle class="star-node" cx="186" cy="112" r="1.3" fill="#d8b878" />
+          </svg>
+        </button>
+
+        <span class="hero-kicker fade-item d2">01.01.2027 · DSC-W310</span>
+
+        <h1 class="hero-title fade-item d2">
+          Настяшечка,
+          <em>с Новым годом.</em>
+        </h1>
+
+        <p class="hero-sub fade-item d3">
+          Маленькая Sony Cyber-shot DSC-W310 — чтобы снимать нас, пока мы настоящие.
+        </p>
+      </div>
+
+      <div class="vf-bottom fade-item d4">
+        <div class="draw-rule"></div>
+        <div class="vf-bottom-row">
+          <span>DSC-W310</span>
+          <span>от Мишечки</span>
+          <span class="gold">01.01.2027</span>
+        </div>
+        <a class="scroll-cue" href="#s2">
+          <span>вниз</span>
+          <span class="scroll-stem"></span>
+        </a>
+      </div>
+    </section>
+
+    <!-- STAGE 2 — ARCHIVAL VOUCHER & LIVE PEN SIGNATURE -->
+    <section class="stage voucher-stage" id="s2" data-idx="02" aria-label="Акт приёма-передачи">
+      <div class="voucher-header-block fade-item">
+        <div>
+          <div class="label-mono" style="margin-bottom:5px;">Архив · № 01/01-27</div>
+          <h2 class="stage-title">Акт приёма-передачи</h2>
+        </div>
+      </div>
+
+      <div class="voucher-wrap fade-item d1">
+        <!-- Sleeping Constellation Cat resting on top edge -->
+        <svg class="sleeping-cat-svg constellation-svg" viewBox="0 0 96 42" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path class="draw-stroke" d="M12 34 C12 21 29 16 45 20 C58 23 68 19 74 26 C78 30 76 34 70 34 L18 34" stroke="#d8b878" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+          <path class="draw-stroke" d="M67 20 L69 11 L74 19" stroke="#ebeae6" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+          <path class="draw-stroke" d="M75 21 L80 13 L79 24" stroke="#ebeae6" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
+          <path class="draw-stroke" d="M12 34 C6 34 5 29 9 25" stroke="#d8b878" stroke-width="1.15" stroke-linecap="round" />
+          <circle class="star-node" cx="69" cy="11" r="1.5" fill="#d8b878" />
+          <circle class="star-node" cx="80" cy="13" r="1.5" fill="#d8b878" />
+          <circle class="star-node" cx="9" cy="25" r="1.3" fill="#ebeae6" />
+        </svg>
+
+        <div class="voucher">
+          <div class="v-head">
+            <span>Документ</span>
+            <span>01.01.2027</span>
+          </div>
+
+          <div class="v-row">
+            <span class="v-k">Передаёт</span>
+            <span class="v-v">от Мишечки</span>
+          </div>
+          <div class="v-row">
+            <span class="v-k">Принимает</span>
+            <span class="v-v">Настяшечка</span>
+          </div>
+          <div class="v-row">
+            <span class="v-k">Дата</span>
+            <span class="v-v" style="font-family:var(--mono);font-size:12px;">01.01.2027</span>
+          </div>
+          <div class="v-row">
+            <span class="v-k">Объект</span>
+            <span class="v-v">Sony Cyber-shot DSC-W310</span>
+          </div>
+          <div class="v-row">
+            <span class="v-k">Срок службы</span>
+            <span class="v-v">Бесконечно · амортизации не подлежит</span>
+          </div>
+          <div class="v-row">
+            <span class="v-k">Сальдо</span>
+            <span class="v-v italic">Дебет с кредитом по любви сошлись на 100%</span>
+          </div>
+
+          <div class="sig-area">
+            <div class="sig-top">
+              <span class="label-mono">Подпись получателя</span>
+              <span class="label-mono" id="sig-status" style="color:var(--ink-dim);">Ожидает</span>
+            </div>
+
+            <div class="sig-canvas-box">
+              <span class="sig-x-mark" aria-hidden="true">×</span>
+              <svg class="sig-svg" id="nastya-sig" viewBox="0 0 330 74" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Подпись Настяшечка">
+                <!-- Flowing calligraphic Russian cursive "Настяшечка" + underline flourish -->
+                <!-- Н -->
+                <path class="sig-stroke" d="M12 52 C17 33 23 18 27 13 C24 29 20 43 18 52 M15 37 C25 32 34 29 41 25 C37 36 34 46 33 52" stroke="#ebeae6" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" />
+                <!-- а -->
+                <path class="sig-stroke" d="M46 48 C41 48 41 37 48 34 C53 31 55 37 51 45 C50 48 54 49 58 43" stroke="#ebeae6" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                <!-- с -->
+                <path class="sig-stroke" d="M70 35 C65 31 59 36 59 43 C59 49 65 50 72 44" stroke="#ebeae6" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                <!-- т -->
+                <path class="sig-stroke" d="M75 45 C78 38 80 33 82 34 C81 40 79 46 79 49 C82 41 86 35 88 34 C87 40 86 46 86 49 C90 41 94 35 96 34 C95 40 93 47 96 49 C99 50 104 44 106 40" stroke="#ebeae6" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                <!-- я -->
+                <path class="sig-stroke" d="M108 47 C111 41 114 36 119 33 C123 31 125 34 121 38 C118 41 113 41 112 40 C116 41 119 45 122 48 C124 49 127 46 130 42 C131 39 134 34 136 33 C134 40 132 46 135 48 C138 49 142 45 145 41" stroke="#ebeae6" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                <!-- ш -->
+                <path class="sig-stroke" d="M148 34 C146 41 145 47 148 48 C151 48 155 41 158 34 C156 41 155 47 158 48 C161 48 165 41 168 34 C166 41 165 47 169 48 C172 48 175 43 178 39" stroke="#ebeae6" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                <!-- е -->
+                <path class="sig-stroke" d="M179 44 C185 43 190 38 190 34 C190 31 185 32 182 37 C179 42 181 49 187 48 C192 48 197 43 200 39" stroke="#ebeae6" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                <!-- ч -->
+                <path class="sig-stroke" d="M202 35 C200 40 202 44 207 43 C211 42 214 38 216 34 C214 41 212 47 215 48 C219 49 224 44 227 39" stroke="#ebeae6" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                <!-- к -->
+                <path class="sig-stroke" d="M232 29 C230 37 228 44 227 49 M231 41 C235 37 239 34 242 33 C239 37 236 39 233 41 C237 42 240 46 243 48 C246 49 250 45 253 41" stroke="#ebeae6" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                <!-- а -->
+                <path class="sig-stroke" d="M261 48 C256 48 256 37 263 34 C269 31 271 36 267 45 C266 48 270 49 275 43" stroke="#ebeae6" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                <!-- underline flourish -->
+                <path class="sig-stroke" d="M22 61 C92 55 198 52 288 55 C300 55.5 310 53.5 318 49" stroke="#d8b878" stroke-width="1.3" stroke-linecap="round" />
+                <circle id="nastya-nib-halo" cx="-20" cy="-20" r="8" fill="rgba(216,184,120,0.28)" opacity="0" />
+                <circle id="nastya-nib" cx="-20" cy="-20" r="2.8" fill="#fff6e0" opacity="0" />
+              </svg>
+            </div>
+
+            <div class="sig-actions">
+              <button class="hairline-btn accent" id="sign-btn" type="button">Подписать ручкой</button>
+              <div class="ink-stamp" id="ink-stamp" aria-live="polite">
+                Принято<br />01.01.2027
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STAGE 3 — SONY CONTROL DECK -->
+    <section class="stage deck-stage" id="s3" data-idx="03" aria-labelledby="deck-h">
+      <div class="fade-item">
+        <div class="label-mono" style="margin-bottom:5px;">Sony Cyber-shot</div>
+        <h2 class="stage-title" id="deck-h">Как ей пользоваться</h2>
+      </div>
+
+      <div class="draw-rule"></div>
+
+      <div class="deck">
+        <!-- Power -->
+        <article class="mod power-on" id="mod-power">
+          <div class="mod-top">
+            <div class="mod-head">
+              <svg class="mod-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round">
+                <path d="M8 2.2 V7.4" />
+                <path d="M4.6 4.2 A4.8 4.8 0 1 0 11.4 4.2" />
+              </svg>
+              <span class="mod-name">Питание</span>
+              <span class="mod-code">ON / OFF</span>
+            </div>
+            <div class="led-pair">
+              <span class="tiny-led green" aria-hidden="true"></span>
+              <button class="hw-switch" id="power-switch" type="button" role="switch" aria-checked="true" aria-label="Питание"></button>
+            </div>
+          </div>
+          <p class="mod-desc">
+            Аккум уже лежит в заряднике, там же рядом с ним кабель. Вставляешь в камеру и нажимаешь кнопку сверху — всё настроено, можно сразу снимать.
+          </p>
+        </article>
+
+        <!-- Flash -->
+        <article class="mod" id="mod-flash">
+          <div class="mod-top">
+            <div class="mod-head">
+              <svg class="mod-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round">
+                <path d="M9.4 1.8 L4 8.6 H8 L6.6 14.2 L12 7.4 H8 Z" />
+              </svg>
+              <span class="mod-name">Вспышка</span>
+              <span class="mod-code">FORCED</span>
+            </div>
+            <div class="led-pair">
+              <span class="tiny-led amber" aria-hidden="true"></span>
+              <button class="hw-switch" id="flash-switch" type="button" role="switch" aria-checked="false" aria-label="Принудительная вспышка"></button>
+            </div>
+          </div>
+          <p class="mod-desc">
+            Ставь принудительно для ночных прогулок, вечеринок и тёплого вайба 2007-го.
+          </p>
+        </article>
+
+        <!-- Authentic Sony Zoom Bar -->
+        <article class="mod">
+          <div class="mod-top">
+            <div class="mod-head">
+              <svg class="mod-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round">
+                <circle cx="7" cy="7" r="4.2" />
+                <path d="M10.2 10.2 L13.6 13.6" />
+              </svg>
+              <span class="mod-name">Зум</span>
+              <span class="mod-code">SONY OSD</span>
+            </div>
+            <span class="spec-pill" id="zoom-chip">1.0×</span>
+          </div>
+
+          <div class="sony-zoom-osd">
+            <div class="sony-zoom-row">
+              <button class="sony-z-btn" id="zoom-w" type="button" aria-label="Отдалить">W</button>
+              <div class="sony-z-track" id="zoom-track" role="slider" aria-label="Шкала зума Sony" aria-valuemin="1" aria-valuemax="4" aria-valuenow="1" tabindex="0">
+                <div class="sony-z-fill" id="zoom-fill"></div>
+              </div>
+              <button class="sony-z-btn" id="zoom-t" type="button" aria-label="Приблизить">T</button>
+            </div>
+            <div class="sony-z-meta">
+              <span>28mm</span>
+              <span class="val" id="zoom-mm">28mm · WIDE</span>
+              <span>112mm</span>
+            </div>
+          </div>
+
+          <p class="mod-desc">
+            Рычажок справа под большим пальцем — чтобы приближать котиков и меня.
+          </p>
+        </article>
+
+        <!-- Memory Card & Micro-USB -->
+        <article class="mod">
+          <div class="mod-top">
+            <div class="mod-head">
+              <svg class="mod-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round">
+                <path d="M3.5 2.5 H10.2 L12.5 4.8 V13.5 H3.5 Z" />
+                <path d="M6 5.2 V7.2 M8 5.2 V7.2 M10 5.2 V7.2" stroke-linecap="round" />
+              </svg>
+              <span class="mod-name">Перенос фото</span>
+              <span class="mod-code">SD · MICRO</span>
+            </div>
+            <span class="spec-pill">MICRO-USB</span>
+          </div>
+          <p class="mod-desc">
+            Карта памяти уже вставлена. Чтобы перенести фотки на комп, рядом лежит micro-кабель. И не удаляй смазанные кадры — они самые живые.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- STAGE 4 — SHUTTER RELEASE & DARKROOM PRINT -->
+    <section class="stage shutter-stage" id="s4" data-idx="04" aria-labelledby="shutter-h">
+      <div class="fade-item">
+        <div class="label-mono" style="margin-bottom:5px;">Затвор</div>
+        <h2 class="stage-title" id="shutter-h">Пробный кадр</h2>
+      </div>
+
+      <p class="shutter-sub fade-item d1">
+        Нажми на кнопку спуска — поймаешь фокус, вспышку и кадр с маленькой запиской.
+      </p>
+
+      <div class="shutter-assembly fade-item d2">
+        <span class="af-indicator" id="af-led" aria-hidden="true"></span>
+        <button class="shutter-btn" id="shutter-btn" type="button" aria-label="Сделать кадр"></button>
+        <span class="label-mono" id="shutter-cap">Сделать кадр</span>
+      </div>
+
+      <div class="print-slot fade-item d3">
+        <div class="print-card" id="print-card">
+          <div class="print-media">
+            <img id="print-img" alt="Кадр" hidden />
+            <div class="neg-fallback" id="neg-fallback">
+              <span id="neg-label">ОЖИДАЕТ СПУСКА</span>
+              <span id="neg-path">DSC-W310 · 01.01.2027</span>
+            </div>
+            <span class="date-stamp">'27 01 01</span>
+          </div>
+          <div class="print-info">
+            <span id="print-file">DSC_0001.JPG</span>
+            <span>1/60 F2.8 ISO 400</span>
+          </div>
+          <p class="print-note" id="print-note">Нажми кнопку выше, чтобы сделать первый кадр.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- STAGE 5 — 35MM CONTACT SHEET -->
+    <section class="stage film-stage" id="s5" data-idx="05" aria-labelledby="film-h">
+      <div class="film-header-row fade-item">
+        <div>
+          <div class="label-mono" style="margin-bottom:5px;">Контакт-лист</div>
+          <h2 class="stage-title" id="film-h">Твои кадры</h2>
+        </div>
+        <div class="film-controls">
+          <button class="film-nav-btn" id="film-prev" type="button" aria-label="Предыдущий кадр">
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 2.2 L3.7 6 L7.5 9.8" /></svg>
+          </button>
+          <span class="label-mono" id="film-counter" style="min-width:48px;text-align:center;">01 / 07</span>
+          <button class="film-nav-btn" id="film-next" type="button" aria-label="Следующий кадр">
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 2.2 L8.3 6 L4.5 9.8" /></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="film-wrapper fade-item d1">
+        <div class="sprockets" aria-hidden="true"></div>
+        <div class="strip-scroll" id="contact-sheet"></div>
+        <div class="sprockets" aria-hidden="true"></div>
+      </div>
+
+      <div class="film-dots fade-item d2" id="film-dots" aria-label="Выбор кадра"></div>
+
+      <p class="film-hint fade-item d2" style="text-align:center;">
+        Листай плёнку · нажми на кадр, чтобы открыть
+      </p>
+    </section>
+
+    <!-- STAGE 6 — FINALE LETTER & MISHA'S SIGNATURE -->
+    <section class="stage finale" id="s6" data-idx="06" aria-label="Письмо от Мишечки">
+      <button class="cat-talisman-btn fade-item" id="talisman-btn" type="button" aria-label="Погладить котика">
+        <svg class="cat-talisman-svg constellation-svg" viewBox="0 0 120 84" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path class="guide-link" d="M12 22 L32 16 M88 16 L108 24" stroke="#d8b878" stroke-width="0.7" stroke-dasharray="2 3" />
+          <path class="draw-stroke" d="M34 50 L32 16 L50 32 Q60 28 70 32 L88 16 L86 50" stroke="#ebeae6" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" />
+          <path class="draw-stroke" d="M34 50 C34 68 45 75 60 75 C75 75 86 68 86 50" stroke="#d8b878" stroke-width="1.25" stroke-linecap="round" />
+          <path class="draw-stroke" d="M46 49 Q50 45 54 49" stroke="#ebeae6" stroke-width="1.15" stroke-linecap="round" />
+          <path class="draw-stroke" d="M66 49 Q70 45 74 49" stroke="#ebeae6" stroke-width="1.15" stroke-linecap="round" />
+          <path class="draw-stroke" d="M58.5 56 L61.5 56 L60 58.5 Z" stroke="#d8b878" stroke-width="0.9" fill="rgba(216,184,120,0.45)" />
+          <path class="draw-stroke" d="M54.5 62.5 Q57.5 65.5 60 61.5 Q62.5 65.5 65.5 62.5" stroke="#ebeae6" stroke-width="1.1" stroke-linecap="round" />
+          <circle class="star-node" cx="32" cy="16" r="1.9" fill="#d8b878" />
+          <circle class="star-node" cx="88" cy="16" r="1.9" fill="#d8b878" />
+          <circle class="star-node" cx="60" cy="75" r="2" fill="#d8b878" />
+          <circle class="star-node" cx="12" cy="22" r="1.3" fill="#ebeae6" />
+          <circle class="star-node" cx="108" cy="24" r="1.3" fill="#ebeae6" />
+        </svg>
+        <span class="cat-whisper" id="cat-whisper"></span>
+      </button>
+
+      <div class="draw-rule" style="max-width:120px;"></div>
+
+      <p class="letter-text fade-item d1">
+        Настяшечка, я тебя очень-очень сильно люблю. Я безумно рад судьбе, что она свела нас. С тобой хочется помнить каждый момент и не отпускать — пусть эта камера помогает тебе ловить всё, что нам дорого, и наш каждый день вместе.
+      </p>
+
+      <blockquote class="quote fade-item d2">
+        «Под этим призрачным небом верить в чудо, быть самим собой»
+      </blockquote>
+
+      <div class="draw-rule" style="max-width:120px;"></div>
+
+      <button class="misha-sig-btn fade-item d3" id="misha-sig-btn" type="button" aria-label="Повторить подпись Миши">
+        <svg class="misha-sig-svg" id="misha-sig" viewBox="0 0 210 58" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Calligraphic Russian cursive "Миша" -->
+          <path class="msig-stroke" d="M26 44 C31 24 37 12 42 10 C41 21 41 31 44 35 C49 26 56 14 62 11 C59 25 56 36 56 43" stroke="#ebeae6" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" />
+          <path class="msig-stroke" d="M68 29 C65 36 64 41 68 42 C72 42 77 35 81 28 C78 35 76 41 80 42 C84 42 89 36 93 30" stroke="#ebeae6" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" />
+          <path class="msig-stroke" d="M98 28 C95 36 94 41 98 42 C102 42 106 35 110 28 C107 35 106 41 110 42 C114 42 118 35 122 28 C119 35 118 41 122 42 C126 42 130 37 134 32" stroke="#ebeae6" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" />
+          <path class="msig-stroke" d="M148 31 C143 26 135 31 135 38 C135 43 141 44 147 37 C148 34 150 30 151 28 C148 35 147 41 151 42 C155 43 161 38 166 34" stroke="#ebeae6" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" />
+          <path class="msig-stroke" d="M38 50 C88 46 140 45 184 47 C191 47.2 197 45 200 42" stroke="#d8b878" stroke-width="1.25" stroke-linecap="round" />
+          <circle id="misha-nib-halo" cx="-20" cy="-20" r="7" fill="rgba(216,184,120,0.28)" opacity="0" />
+          <circle id="misha-nib" cx="-20" cy="-20" r="2.5" fill="#fff6e0" opacity="0" />
+        </svg>
+        <span class="colophon">ТВОЙ КОТЁНОК · 01.01.2027 · DSC-W310</span>
+      </button>
+    </section>
+  </main>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Просмотр кадра">
+    <div class="lightbox-box">
+      <img id="lb-img" alt="Кадр" />
+      <p class="lightbox-cap" id="lb-cap"></p>
+      <div class="lightbox-bar">
+        <button class="film-nav-btn" id="lb-prev" type="button" aria-label="Предыдущее фото">
+          <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 2.2 L3.7 6 L7.5 9.8" /></svg>
+        </button>
+        <span class="label-mono" id="lb-counter" style="min-width:48px;text-align:center;">01 / 07</span>
+        <button class="film-nav-btn" id="lb-next" type="button" aria-label="Следующее фото">
+          <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 2.2 L8.3 6 L4.5 9.8" /></svg>
+        </button>
+        <button class="hairline-btn" id="lb-close" type="button" style="min-height:28px;padding:0 12px;">Закрыть</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* =====================================================================
+       ФОТОГРАФИИ НАСТИ И МИШИ (папка photos/ рядом с index.html)
+    ===================================================================== */
+    /* Порядок для кнопки спуска: первый кадр — 6.jpg */
+    const SHUTTER_PHOTOS = [
+      { src: 'photos/6.jpg', pos: '50% 35%', caption: 'Три котёнка' },
+      { src: 'photos/9.jpg', pos: '50% 42%', caption: 'Под этим небом' },
+      { src: 'photos/5.jpg', pos: '50% 28%', caption: 'Самая нежная' },
+      { src: 'photos/3.jpg', pos: '50% 38%', caption: 'Просто рядом' },
+      { src: 'photos/10.jpg', pos: '50% 24%', caption: 'Новый год с тобой' },
+      { src: 'photos/8.jpg', pos: '50% 28%', caption: 'Наши живые кадры' },
+      { src: 'photos/4.jpg', pos: '50% 38%', caption: 'Ни минуты тишины' },
+      { src: 'photos/7.jpg', pos: '50% 40%', caption: 'Близко-близко' },
+      { src: 'photos/2.jpg', pos: '50% 34%', caption: 'Без лишних слов' }
+    ];
+
+    /* Контакт-лист 35mm: 7 лучших кадров по порядку */
+    const GALLERY_PHOTOS = [
+      { src: 'photos/10.jpg', frame: '01A', pos: '50% 24%', caption: 'Новый год с тобой' },
+      { src: 'photos/5.jpg', frame: '02A', pos: '50% 28%', caption: 'Самая нежная' },
+      { src: 'photos/6.jpg', frame: '03A', pos: '50% 35%', caption: 'Три котёнка' },
+      { src: 'photos/3.jpg', frame: '04A', pos: '50% 38%', caption: 'Просто рядом' },
+      { src: 'photos/8.jpg', frame: '05A', pos: '50% 28%', caption: 'Наши живые кадры' },
+      { src: 'photos/4.jpg', frame: '06A', pos: '50% 38%', caption: 'Ни минуты тишины' },
+      { src: 'photos/9.jpg', frame: '07A', pos: '50% 42%', caption: 'Под этим небом' }
+    ];
+
+    (function () {
+      'use strict';
+
+      /* ---------------------------------
+         1. Audio + Haptics
+      --------------------------------- */
+      let actx = null;
+      function audio() {
+        try {
+          if (!actx) {
+            const C = window.AudioContext || window.webkitAudioContext;
+            if (!C) return null;
+            actx = new C();
+          }
+          if (actx.state === 'suspended') actx.resume().catch(() => {});
+          return actx;
+        } catch {
+          return null;
+        }
+      }
+
+      function buzz(p) {
+        try { if (navigator.vibrate) navigator.vibrate(p); } catch {}
+      }
+
+      function clickTone(freq, dur, vol) {
+        const c = audio();
+        if (!c) return;
+        try {
+          const t = c.currentTime;
+          const o = c.createOscillator();
+          const g = c.createGain();
+          o.type = 'triangle';
+          o.frequency.setValueAtTime(freq, t);
+          o.frequency.exponentialRampToValueAtTime(freq * 0.42, t + dur);
+          g.gain.setValueAtTime(vol, t);
+          g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+          o.connect(g).connect(c.destination);
+          o.start(t);
+          o.stop(t + dur + 0.01);
+        } catch {}
+      }
+
+      function penScratch(durationSec) {
+        const c = audio();
+        if (!c) return;
+        try {
+          const t = c.currentTime;
+          const len = Math.floor(c.sampleRate * durationSec);
+          const buf = c.createBuffer(1, len, c.sampleRate);
+          const d = buf.getChannelData(0);
+          for (let i = 0; i < len; i++) {
+            const env = Math.sin((i / len) * Math.PI);
+            d[i] = (Math.random() * 2 - 1) * env * 0.14;
+          }
+          const src = c.createBufferSource();
+          src.buffer = buf;
+          const bp = c.createBiquadFilter();
+          bp.type = 'bandpass';
+          bp.frequency.setValueAtTime(3400, t);
+          bp.Q.setValueAtTime(2.4, t);
+          const g = c.createGain();
+          g.gain.setValueAtTime(0.06, t);
+          g.gain.exponentialRampToValueAtTime(0.001, t + durationSec);
+          src.connect(bp).connect(g).connect(c.destination);
+          src.start(t);
+        } catch {}
+      }
+
+      function afAndShutter() {
+        const c = audio();
+        if (!c) return;
+        try {
+          const t = c.currentTime;
+          // Sony AF double beep
+          [0, 0.07].forEach((off) => {
+            const o = c.createOscillator();
+            const g = c.createGain();
+            o.type = 'sine';
+            o.frequency.setValueAtTime(2150, t + off);
+            g.gain.setValueAtTime(0.032, t + off);
+            g.gain.exponentialRampToValueAtTime(0.0001, t + off + 0.045);
+            o.connect(g).connect(c.destination);
+            o.start(t + off);
+            o.stop(t + off + 0.05);
+          });
+
+          // Mechanical shutter click
+          const st = t + 0.14;
+          const len = Math.floor(c.sampleRate * 0.075);
+          const buf = c.createBuffer(1, len, c.sampleRate);
+          const data = buf.getChannelData(0);
+          for (let i = 0; i < len; i++) {
+            data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (len * 0.12));
+          }
+          const src = c.createBufferSource();
+          src.buffer = buf;
+          const bp = c.createBiquadFilter();
+          bp.type = 'bandpass';
+          bp.frequency.setValueAtTime(2100, st);
+          bp.Q.setValueAtTime(1.3, st);
+          const g = c.createGain();
+          g.gain.setValueAtTime(0.24, st);
+          g.gain.exponentialRampToValueAtTime(0.001, st + 0.075);
+          src.connect(bp).connect(g).connect(c.destination);
+          src.start(st);
+
+          const th = c.createOscillator();
+          const tg = c.createGain();
+          th.type = 'sine';
+          th.frequency.setValueAtTime(145, st);
+          th.frequency.exponentialRampToValueAtTime(44, st + 0.065);
+          tg.gain.setValueAtTime(0.18, st);
+          tg.gain.exponentialRampToValueAtTime(0.001, st + 0.07);
+          th.connect(tg).connect(c.destination);
+          th.start(st);
+          th.stop(st + 0.075);
+        } catch {}
+      }
+
+      function softPurr() {
+        const c = audio();
+        if (!c) return;
+        try {
+          const t = c.currentTime;
+          const o = c.createOscillator();
+          const lfo = c.createOscillator();
+          const lg = c.createGain();
+          const lp = c.createBiquadFilter();
+          const g = c.createGain();
+          o.type = 'sawtooth';
+          o.frequency.setValueAtTime(54, t);
+          lfo.frequency.setValueAtTime(21, t);
+          lg.gain.setValueAtTime(12, t);
+          lp.type = 'lowpass';
+          lp.frequency.setValueAtTime(150, t);
+          g.gain.setValueAtTime(0.001, t);
+          g.gain.linearRampToValueAtTime(0.048, t + 0.09);
+          g.gain.exponentialRampToValueAtTime(0.001, t + 0.52);
+          lfo.connect(lg).connect(o.frequency);
+          o.connect(lp).connect(g).connect(c.destination);
+          o.start(t);
+          lfo.start(t);
+          o.stop(t + 0.54);
+          lfo.stop(t + 0.54);
+        } catch {}
+      }
+
+      /* ---------------------------------
+         2. Living Deep Starry Sky Canvas
+      --------------------------------- */
+      const sky = document.getElementById('sky');
+      const sctx = sky.getContext('2d');
+      let W = 0, H = 0, stars = [], bgLinks = [], meteors = [];
+      let scrollY = window.scrollY || 0;
+      let drift = 0;
+
+      function initSky() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        W = window.innerWidth;
+        H = window.innerHeight;
+        sky.width = Math.floor(W * dpr);
+        sky.height = Math.floor(H * dpr);
+        sctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        const count = Math.min(180, Math.max(110, Math.floor((W * H) / 2800)));
+        const palette = ['#f2f4f8', '#f2f4f8', '#ebeae6', '#e8d4a8', '#d4e1f5'];
+        stars = Array.from({ length: count }, (_, i) => {
+          const depth = Math.random();
+          return {
+            x: Math.random() * W,
+            y: Math.random() * H,
+            r: 0.32 + depth * 1.15,
+            depth,
+            phase: Math.random() * Math.PI * 2,
+            speed: 0.006 + Math.random() * 0.016,
+            color: palette[i % palette.length],
+            bright: depth > 0.88
+          };
+        });
+
+        // Subtle distant background constellation links
+        bgLinks = [];
+        for (let i = 0; i < 6; i++) {
+          const cx = Math.random() * W * 0.8 + W * 0.1;
+          const cy = Math.random() * H * 0.85 + H * 0.075;
+          const nodes = [];
+          const len = 3 + (i % 3);
+          for (let j = 0; j < len; j++) {
+            nodes.push({
+              x: cx + (j - 1) * (28 + Math.random() * 34) + (Math.random() - 0.5) * 18,
+              y: cy + (Math.random() - 0.5) * 52
+            });
+          }
+          bgLinks.push({ nodes, phase: Math.random() * Math.PI * 2 });
+        }
+      }
+
+      function spawnMeteor() {
+        if (meteors.length >= 2) return;
+        meteors.push({
+          x: Math.random() * W * 0.78 + W * 0.18,
+          y: Math.random() * H * 0.32,
+          vx: -(4.0 + Math.random() * 2.2),
+          vy: 1.9 + Math.random() * 1.2,
+          life: 1,
+          tail: 18 + Math.random() * 14
+        });
+      }
+
+      function drawSky() {
+        sctx.clearRect(0, 0, W, H);
+
+        // Layer 1: ultra-faint atmospheric midnight dust veil
+        const g1 = sctx.createRadialGradient(W * 0.5, H * 0.16, 10, W * 0.5, H * 0.16, Math.max(W, H) * 0.75);
+        g1.addColorStop(0, 'rgba(34, 38, 56, 0.22)');
+        g1.addColorStop(0.5, 'rgba(18, 19, 28, 0.08)');
+        g1.addColorStop(1, 'rgba(7, 7, 9, 0)');
+        sctx.globalAlpha = 1;
+        sctx.fillStyle = g1;
+        sctx.fillRect(0, 0, W, H);
+
+        const g2 = sctx.createRadialGradient(W * 0.2, H * 0.72, 10, W * 0.2, H * 0.72, Math.max(W, H) * 0.58);
+        g2.addColorStop(0, 'rgba(216, 184, 120, 0.045)');
+        g2.addColorStop(1, 'rgba(7, 7, 9, 0)');
+        sctx.fillStyle = g2;
+        sctx.fillRect(0, 0, W, H);
+
+        if (true) drift += 0.14;
+
+        // Layer 2: faint background constellations
+        for (let i = 0; i < bgLinks.length; i++) {
+          const cl = bgLinks[i];
+          cl.phase += 0.008;
+          const a = 0.055 + (Math.sin(cl.phase) * 0.5 + 0.5) * 0.075;
+          sctx.strokeStyle = '#ebeae6';
+          sctx.lineWidth = 0.65;
+          sctx.globalAlpha = a;
+          sctx.beginPath();
+          cl.nodes.forEach((pt, idx) => {
+            const py = ((pt.y - scrollY * 0.04) % H + H) % H;
+            const px = ((pt.x + drift * 0.2) % W + W) % W;
+            if (idx === 0) sctx.moveTo(px, py);
+            else sctx.lineTo(px, py);
+          });
+          sctx.stroke();
+
+          sctx.fillStyle = '#d8b878';
+          sctx.globalAlpha = a * 2.5;
+          cl.nodes.forEach((pt) => {
+            const py = ((pt.y - scrollY * 0.04) % H + H) % H;
+            const px = ((pt.x + drift * 0.2) % W + W) % W;
+            sctx.beginPath();
+            sctx.arc(px, py, 1.05, 0, Math.PI * 2);
+            sctx.fill();
+          });
+        }
+
+        // Layer 3: multi-depth pinpoint stars with twinkling & drift
+        for (let i = 0; i < stars.length; i++) {
+          const s = stars[i];
+          s.phase += s.speed * 1.45;
+          const py = ((s.y - scrollY * (0.03 + s.depth * 0.11)) % H + H) % H;
+          const px = ((s.x + drift * (0.12 + s.depth * 0.34)) % W + W) % W;
+          const twinkle = 0.18 + (Math.sin(s.phase) * 0.5 + 0.5) * (0.48 + s.depth * 0.34);
+
+          sctx.globalAlpha = twinkle;
+          sctx.fillStyle = s.color;
+          sctx.beginPath();
+          sctx.arc(px, py, s.r, 0, Math.PI * 2);
+          sctx.fill();
+
+          if (s.bright && twinkle > 0.55) {
+            sctx.globalAlpha = (twinkle - 0.5) * 0.52;
+            sctx.beginPath();
+            sctx.moveTo(px - 4.5, py);
+            sctx.lineTo(px + 4.5, py);
+            sctx.moveTo(px, py - 4.5);
+            sctx.lineTo(px, py + 4.5);
+            sctx.strokeStyle = s.color;
+            sctx.lineWidth = 0.55;
+            sctx.stroke();
+          }
+        }
+
+        // Layer 4: graceful shooting stars
+        const nowTs = performance.now();
+        if (nowTs >= nextMeteorAt) {
+          spawnMeteor();
+          nextMeteorAt = nowTs + 4500 + Math.random() * 3200;
+        }
+        for (let i = meteors.length - 1; i >= 0; i--) {
+          const m = meteors[i];
+          const tx = m.x - m.vx * m.tail;
+          const ty = m.y - m.vy * m.tail;
+          const grad = sctx.createLinearGradient(m.x, m.y, tx, ty);
+          grad.addColorStop(0, `rgba(255, 250, 235, ${m.life * 0.95})`);
+          grad.addColorStop(0.35, `rgba(216, 184, 120, ${m.life * 0.52})`);
+          grad.addColorStop(1, 'rgba(216, 184, 120, 0)');
+
+          sctx.globalAlpha = 1;
+          sctx.strokeStyle = grad;
+          sctx.lineWidth = 1.3;
+          sctx.beginPath();
+          sctx.moveTo(m.x, m.y);
+          sctx.lineTo(tx, ty);
+          sctx.stroke();
+
+          m.x += m.vx;
+          m.y += m.vy;
+          m.life -= 0.015;
+          if (m.life <= 0) meteors.splice(i, 1);
+        }
+        window.__skyFrame = (window.__skyFrame || 0) + 1;
+        window.__skyDrift = Number(drift.toFixed(2));
+        requestAnimationFrame(drawSky);
+      }
+
+      let nextMeteorAt = performance.now() + 1400;
+      initSky();
+      drawSky();
+
+      let rt = null;
+      window.addEventListener('resize', () => {
+        clearTimeout(rt);
+        rt = setTimeout(initSky, 180);
+      });
+
+      /* ---------------------------------
+         3. Prepare Progressive SVG Drawing
+      --------------------------------- */
+      document.querySelectorAll('.constellation-svg path.draw-stroke').forEach((p) => {
+        try {
+          const len = p.getTotalLength();
+          p.style.strokeDasharray = `${len}`;
+          p.style.strokeDashoffset = `${len}`;
+        } catch {}
+      });
+
+      function revealConstellations(stageEl) {
+        stageEl.querySelectorAll('.constellation-svg path.draw-stroke').forEach((p, idx) => {
+          setTimeout(() => { p.style.strokeDashoffset = '0'; }, 90 + idx * 75);
+        });
+      }
+
+      /* ---------------------------------
+         4. Calligraphic Pen Signature Animator
+      --------------------------------- */
+      function animatePenSignature(svgEl, selector, nibEl, haloEl, onDone, withSound) {
+        const paths = Array.from(svgEl.querySelectorAll(selector));
+        const segments = paths.map((p) => {
+          const len = p.getTotalLength();
+          p.style.strokeDasharray = `${len}`;
+          p.style.strokeDashoffset = `${len}`;
+          p.style.opacity = '0';
+          return { p, len };
+        });
+
+        const totalLen = segments.reduce((sum, s) => sum + s.len, 0);
+        const totalMs = Math.min(2600, Math.max(1500, totalLen * 2.5));
+
+        if (withSound) penScratch(totalMs / 1000);
+        if (nibEl) nibEl.setAttribute('opacity', '1');
+        if (haloEl) haloEl.setAttribute('opacity', '1');
+
+        const start = performance.now();
+        function frame(now) {
+          const raw = Math.min(1, (now - start) / totalMs);
+          const eased = raw < 0.5 ? 2 * raw * raw : 1 - Math.pow(-2 * raw + 2, 2) / 2;
+          let remaining = eased * totalLen;
+          let activeTip = null;
+
+          for (let i = 0; i < segments.length; i++) {
+            const { p, len } = segments[i];
+            if (remaining >= len) {
+              p.style.opacity = '1';
+              p.style.strokeDashoffset = '0';
+              remaining -= len;
+              activeTip = p.getPointAtLength(len);
+            } else if (remaining > 0) {
+              p.style.opacity = '1';
+              p.style.strokeDashoffset = `${len - remaining}`;
+              activeTip = p.getPointAtLength(remaining);
+              remaining = 0;
+            } else {
+              p.style.opacity = '0';
+              p.style.strokeDashoffset = `${len}`;
+            }
+          }
+
+          if (activeTip) {
+            const cx = activeTip.x.toFixed(1);
+            const cy = activeTip.y.toFixed(1);
+            if (nibEl) { nibEl.setAttribute('cx', cx); nibEl.setAttribute('cy', cy); }
+            if (haloEl) { haloEl.setAttribute('cx', cx); haloEl.setAttribute('cy', cy); }
+          }
+
+          if (raw < 1) {
+            requestAnimationFrame(frame);
+          } else {
+            if (nibEl) nibEl.setAttribute('opacity', '0');
+            if (haloEl) haloEl.setAttribute('opacity', '0');
+            if (onDone) onDone();
+          }
+        }
+        requestAnimationFrame(frame);
+      }
+
+      /* Prepare completely hidden strokes initially (appear only when button is clicked) */
+      document.querySelectorAll('#nastya-sig .sig-stroke, #misha-sig .msig-stroke').forEach((p) => {
+        try {
+          const len = p.getTotalLength();
+          p.style.strokeDasharray = `${len}`;
+          p.style.strokeDashoffset = `${len}`;
+          p.style.opacity = '0';
+        } catch {}
+      });
+
+      /* ---------------------------------
+         5. Scroll Progress & Stage Observer
+      --------------------------------- */
+      const stages = Array.from(document.querySelectorAll('.stage'));
+      const hudCounter = document.getElementById('hud-counter');
+      const mishaSig = document.getElementById('misha-sig');
+      const mishaNib = document.getElementById('misha-nib');
+      const mishaHalo = document.getElementById('misha-nib-halo');
+      let mishaSignedOnce = false;
+
+      function updateProgress() {
+        scrollY = window.scrollY || 0;
+        const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        document.documentElement.style.setProperty('--scroll-progress', (scrollY / max).toFixed(4));
+      }
+      window.addEventListener('scroll', updateProgress, { passive: true });
+      updateProgress();
+
+      const stageObserver = new IntersectionObserver((entries) => {
+        entries.forEach((en) => {
+          if (en.isIntersecting) {
+            const el = en.target;
+            el.classList.add('in');
+            revealConstellations(el);
+            const idx = el.getAttribute('data-idx');
+            if (idx && hudCounter) {
+              hudCounter.textContent = `${idx} / 06`;
+              hudCounter.classList.toggle('hide-hero', idx === '01');
+            }
+
+            if (el.id === 's6' && !mishaSignedOnce) {
+              mishaSignedOnce = true;
+              setTimeout(() => {
+                animatePenSignature(mishaSig, '.msig-stroke', mishaNib, mishaHalo, null, false);
+              }, 520);
+            }
+          }
+        });
+      }, { threshold: 0.34 });
+
+      stages.forEach((st) => stageObserver.observe(st));
+      // Trigger hero immediately
+      document.getElementById('s1').classList.add('in');
+      revealConstellations(document.getElementById('s1'));
+
+      /* Hero cat gentle shimmer on tap */
+      const heroCatBtn = document.getElementById('hero-cat-btn');
+      heroCatBtn.addEventListener('click', () => {
+        const svg = heroCatBtn.querySelector('svg');
+        svg.classList.remove('shimmer');
+        void svg.offsetWidth;
+        svg.classList.add('shimmer');
+        buzz(10);
+        clickTone(1460, 0.04, 0.025);
+      });
+
+      /* ---------------------------------
+         6. Stage 2 — Pen Signature Button
+      --------------------------------- */
+      const signBtn = document.getElementById('sign-btn');
+      const nastyaSig = document.getElementById('nastya-sig');
+      const nastyaNib = document.getElementById('nastya-nib');
+      const nastyaHalo = document.getElementById('nastya-nib-halo');
+      const sigStatus = document.getElementById('sig-status');
+      const inkStamp = document.getElementById('ink-stamp');
+      let signing = false;
+
+      signBtn.addEventListener('click', () => {
+        if (signing) return;
+        signing = true;
+        inkStamp.classList.remove('show');
+        sigStatus.textContent = 'Расписывается…';
+        sigStatus.style.color = 'var(--tungsten)';
+        buzz(12);
+        animatePenSignature(
+          nastyaSig,
+          '.sig-stroke',
+          nastyaNib,
+          nastyaHalo,
+          () => {
+            signing = false;
+            sigStatus.textContent = 'Подписано';
+            sigStatus.style.color = 'var(--ink)';
+            signBtn.textContent = 'Повторить роспись';
+            inkStamp.classList.add('show');
+            buzz([10, 18]);
+            clickTone(980, 0.04, 0.028);
+          },
+          true
+        );
+      });
+
+      /* ---------------------------------
+         7. Stage 3 — Sony Control Deck
+      --------------------------------- */
+      const powerSwitch = document.getElementById('power-switch');
+      const modPower = document.getElementById('mod-power');
+      powerSwitch.addEventListener('click', () => {
+        const on = powerSwitch.getAttribute('aria-checked') !== 'true';
+        powerSwitch.setAttribute('aria-checked', String(on));
+        modPower.classList.toggle('power-on', on);
+        buzz(10);
+        clickTone(on ? 1140 : 660, 0.035, 0.03);
+      });
+
+      const flashSwitch = document.getElementById('flash-switch');
+      const modFlash = document.getElementById('mod-flash');
+      flashSwitch.addEventListener('click', () => {
+        const on = flashSwitch.getAttribute('aria-checked') !== 'true';
+        flashSwitch.setAttribute('aria-checked', String(on));
+        modFlash.classList.toggle('flash-lit', on);
+        buzz(on ? [10, 18] : 8);
+        clickTone(on ? 1520 : 780, 0.04, 0.032);
+      });
+
+      /* Authentic Sony Cyber-shot Filled Zoom Bar */
+      const zoomW = document.getElementById('zoom-w');
+      const zoomT = document.getElementById('zoom-t');
+      const zoomTrack = document.getElementById('zoom-track');
+      const zoomFill = document.getElementById('zoom-fill');
+      const zoomChip = document.getElementById('zoom-chip');
+      const zoomMm = document.getElementById('zoom-mm');
+      let zoomVal = 1.0;
+
+      function applyZoom(val, silent) {
+        zoomVal = Math.min(4.0, Math.max(1.0, val));
+        const ratio = (zoomVal - 1.0) / 3.0;
+        const pct = Math.max(10, Math.round(ratio * 100));
+        const mm = Math.round(28 + ratio * 84);
+        zoomFill.style.width = `${pct}%`;
+        zoomChip.textContent = `${zoomVal.toFixed(1)}×`;
+        zoomMm.textContent = `${mm}mm · ${zoomVal <= 1.2 ? 'WIDE' : zoomVal >= 3.6 ? 'TELE' : 'OPTICAL'}`;
+        zoomTrack.setAttribute('aria-valuenow', zoomVal.toFixed(1));
+        if (!silent) {
+          buzz(6);
+          clickTone(920 + ratio * 520, 0.022, 0.018);
+        }
+      }
+      applyZoom(1.0, true);
+
+      let holdTimer = null;
+      function startZoomHold(delta) {
+        applyZoom(zoomVal + delta, false);
+        clearInterval(holdTimer);
+        holdTimer = setInterval(() => applyZoom(zoomVal + delta * 0.5, false), 110);
+      }
+      function stopZoomHold() {
+        clearInterval(holdTimer);
+        holdTimer = null;
+      }
+
+      zoomW.addEventListener('pointerdown', (e) => { e.preventDefault(); startZoomHold(-0.5); });
+      zoomT.addEventListener('pointerdown', (e) => { e.preventDefault(); startZoomHold(0.5); });
+      window.addEventListener('pointerup', stopZoomHold);
+      window.addEventListener('pointercancel', stopZoomHold);
+      zoomW.addEventListener('click', (e) => { if (e.detail === 0) applyZoom(zoomVal - 0.5, false); });
+      zoomT.addEventListener('click', (e) => { if (e.detail === 0) applyZoom(zoomVal + 0.5, false); });
+
+      let draggingZoom = false;
+      function scrubZoom(clientX) {
+        const r = zoomTrack.getBoundingClientRect();
+        const ratio = Math.min(1, Math.max(0, (clientX - r.left) / r.width));
+        applyZoom(1 + ratio * 3, true);
+      }
+      zoomTrack.addEventListener('pointerdown', (e) => {
+        draggingZoom = true;
+        zoomTrack.setPointerCapture(e.pointerId);
+        scrubZoom(e.clientX);
+        clickTone(1180, 0.02, 0.018);
+      });
+      zoomTrack.addEventListener('pointermove', (e) => {
+        if (draggingZoom) scrubZoom(e.clientX);
+      });
+      zoomTrack.addEventListener('pointerup', () => { draggingZoom = false; });
+
+      /* ---------------------------------
+         8. Stage 4 — Shutter & Develop
+      --------------------------------- */
+      const shutterBtn = document.getElementById('shutter-btn');
+      const afLed = document.getElementById('af-led');
+      const flashEl = document.getElementById('flash');
+      const printCard = document.getElementById('print-card');
+      const printImg = document.getElementById('print-img');
+      const negFallback = document.getElementById('neg-fallback');
+      const negLabel = document.getElementById('neg-label');
+      const negPath = document.getElementById('neg-path');
+      const printFile = document.getElementById('print-file');
+      const printNote = document.getElementById('print-note');
+      const shutterCap = document.getElementById('shutter-cap');
+
+      const notes = [
+        'Ты очень красивая, Настяшечка. Даже когда сама этого не замечаешь.',
+        'Люблю твой смех больше всех песен на свете.',
+        'Пусть в 2027-м у нас будет ещё больше тёплых вечеров вдвоём.',
+        'Самые живые кадры всегда чуть смазанные — не удаляй их.',
+        'Спасибо, что ты рядом, котёнок.',
+        'Пусть у тебя всё складывается спокойно, легко и по-настоящему.',
+        'На вспышке ночью мы особенно классные.',
+        'Ты — мой любимый человек на этой планете.',
+        'Хорошо, что мы снимаем свою историю именно так.',
+        'Обнимаю тебя крепко, Настяшечка. С Новым годом.'
+      ];
+
+      let shotCount = 0;
+      let lastNote = -1;
+      let shutterBusy = false;
+
+      shutterBtn.addEventListener('click', () => {
+        if (shutterBusy) return;
+        shutterBusy = true;
+        afLed.classList.add('locked');
+        afAndShutter();
+
+        setTimeout(() => {
+          flashEl.classList.remove('fire');
+          void flashEl.offsetWidth;
+          flashEl.classList.add('fire');
+          buzz(24);
+          afLed.classList.remove('locked');
+
+          shotCount++;
+          const p = SHUTTER_PHOTOS[(shotCount - 1) % SHUTTER_PHOTOS.length];
+          let idx = Math.floor(Math.random() * notes.length);
+          if (idx === lastNote) idx = (idx + 1) % notes.length;
+          lastNote = idx;
+
+          printFile.textContent = `DSC_${String(shotCount).padStart(4, '0')}.JPG`;
+          printNote.textContent = notes[idx];
+          shutterCap.textContent = `Кадр ${String(shotCount).padStart(2, '0')} · нажми ещё`;
+
+          printImg.hidden = true;
+          printImg.style.objectPosition = p.pos || '50% 35%';
+          negFallback.style.display = 'flex';
+          negLabel.textContent = `КАДР ${String(shotCount).padStart(2, '0')}`;
+          negPath.textContent = p.caption;
+
+          const probe = new Image();
+          probe.onload = () => {
+            printImg.src = p.src;
+            printImg.alt = p.caption;
+            printImg.hidden = false;
+            negFallback.style.display = 'none';
+          };
+          probe.src = p.src;
+
+          printCard.classList.remove('develop');
+          void printCard.offsetWidth;
+          printCard.classList.add('develop');
+          shutterBusy = false;
+        }, 145);
+      });
+
+      /* ---------------------------------
+         9. Stage 5 — 35mm Contact Sheet (Touch + Mouse + Arrows + Keys)
+      --------------------------------- */
+      const sheet = document.getElementById('contact-sheet');
+      const filmCounter = document.getElementById('film-counter');
+      const filmPrev = document.getElementById('film-prev');
+      const filmNext = document.getElementById('film-next');
+      const filmDots = document.getElementById('film-dots');
+      const lb = document.getElementById('lightbox');
+      const lbImg = document.getElementById('lb-img');
+      const lbCap = document.getElementById('lb-cap');
+      const lbCounter = document.getElementById('lb-counter');
+      const lbPrev = document.getElementById('lb-prev');
+      const lbNext = document.getElementById('lb-next');
+      const lbClose = document.getElementById('lb-close');
+
+      const totalPhotos = GALLERY_PHOTOS.length;
+      let currentFilmIdx = 0;
+      let currentLbIdx = 0;
+      let sheetDragged = false;
+
+      const dotButtons = [];
+      const cardEls = [];
+
+      function updateFilmUI(idx) {
+        currentFilmIdx = Math.min(totalPhotos - 1, Math.max(0, idx));
+        filmCounter.textContent = `${String(currentFilmIdx + 1).padStart(2, '0')} / ${String(totalPhotos).padStart(2, '0')}`;
+        filmPrev.disabled = currentFilmIdx === 0;
+        filmNext.disabled = currentFilmIdx === totalPhotos - 1;
+        dotButtons.forEach((b, i) => b.classList.toggle('active', i === currentFilmIdx));
+      }
+
+      function scrollToFrame(idx) {
+        const clamped = Math.min(totalPhotos - 1, Math.max(0, idx));
+        const targetCard = cardEls[clamped];
+        if (!targetCard) return;
+        const left = targetCard.offsetLeft - (sheet.clientWidth - targetCard.offsetWidth) / 2;
+        sheet.scrollTo({ left: Math.max(0, left), behavior: 'smooth' });
+        updateFilmUI(clamped);
+        clickTone(1080, 0.025, 0.018);
+      }
+
+      function openLightbox(idx) {
+        currentLbIdx = (idx + totalPhotos) % totalPhotos;
+        const p = GALLERY_PHOTOS[currentLbIdx];
+        lbImg.src = p.src;
+        lbImg.alt = p.caption;
+        lbCap.textContent = p.caption;
+        lbCounter.textContent = `${String(currentLbIdx + 1).padStart(2, '0')} / ${String(totalPhotos).padStart(2, '0')}`;
+        lb.classList.add('open');
+      }
+
+      GALLERY_PHOTOS.forEach((p, idx) => {
+        const card = document.createElement('article');
+        card.className = 'sheet-frame';
+        card.dataset.num = String(idx + 1).padStart(2, '0');
+
+        const thumb = document.createElement('div');
+        thumb.className = 'sheet-thumb';
+
+        const img = document.createElement('img');
+        img.src = p.src;
+        img.alt = p.caption;
+        img.draggable = false;
+        img.style.objectPosition = p.pos || '50% 35%';
+        img.loading = 'lazy';
+
+        const empty = document.createElement('div');
+        empty.className = 'sheet-empty';
+        empty.innerHTML = `${p.frame}<br />${p.src}`;
+        empty.style.display = 'none';
+
+        img.addEventListener('error', () => {
+          img.style.display = 'none';
+          empty.style.display = 'block';
+        });
+
+        card.addEventListener('click', () => {
+          if (sheetDragged || img.style.display === 'none') return;
+          openLightbox(idx);
+        });
+
+        thumb.appendChild(img);
+        thumb.appendChild(empty);
+
+        const meta = document.createElement('div');
+        meta.className = 'sheet-meta';
+        meta.innerHTML = `<span>${p.frame}</span><span>01.01.27</span>`;
+
+        card.appendChild(thumb);
+        card.appendChild(meta);
+        sheet.appendChild(card);
+        cardEls.push(card);
+
+        const dot = document.createElement('button');
+        dot.type = 'button';
+        dot.className = 'film-dot';
+        dot.textContent = String(idx + 1).padStart(2, '0');
+        dot.setAttribute('aria-label', `Кадр ${idx + 1}`);
+        dot.addEventListener('click', () => scrollToFrame(idx));
+        filmDots.appendChild(dot);
+        dotButtons.push(dot);
+      });
+
+      updateFilmUI(0);
+      filmPrev.addEventListener('click', () => scrollToFrame(currentFilmIdx - 1));
+      filmNext.addEventListener('click', () => scrollToFrame(currentFilmIdx + 1));
+
+      sheet.addEventListener('scroll', () => {
+        if (!cardEls.length) return;
+        const center = sheet.scrollLeft + sheet.clientWidth / 2;
+        let bestIdx = 0;
+        let bestDist = Infinity;
+        cardEls.forEach((c, i) => {
+          const cCenter = c.offsetLeft + c.offsetWidth / 2;
+          const dist = Math.abs(cCenter - center);
+          if (dist < bestDist) {
+            bestDist = dist;
+            bestIdx = i;
+          }
+        });
+        updateFilmUI(bestIdx);
+      }, { passive: true });
+
+      // Mouse drag scrolling for PC
+      let isMouseDown = false;
+      let dragStartX = 0;
+      let dragStartScroll = 0;
+      sheet.addEventListener('pointerdown', (e) => {
+        if (e.pointerType !== 'mouse') return;
+        isMouseDown = true;
+        sheetDragged = false;
+        dragStartX = e.clientX;
+        dragStartScroll = sheet.scrollLeft;
+        sheet.classList.add('dragging');
+      });
+      window.addEventListener('pointermove', (e) => {
+        if (!isMouseDown) return;
+        const dx = e.clientX - dragStartX;
+        if (Math.abs(dx) > 6) sheetDragged = true;
+        sheet.scrollLeft = dragStartScroll - dx;
+      });
+      window.addEventListener('pointerup', () => {
+        if (!isMouseDown) return;
+        isMouseDown = false;
+        sheet.classList.remove('dragging');
+        setTimeout(() => { sheetDragged = false; }, 40);
+      });
+
+      lbPrev.addEventListener('click', () => openLightbox(currentLbIdx - 1));
+      lbNext.addEventListener('click', () => openLightbox(currentLbIdx + 1));
+      lbClose.addEventListener('click', () => lb.classList.remove('open'));
+      lb.addEventListener('click', (e) => { if (e.target === lb) lb.classList.remove('open'); });
+
+      // Keyboard navigation on PC (Left/Right/Escape)
+      window.addEventListener('keydown', (e) => {
+        if (lb.classList.contains('open')) {
+          if (e.key === 'ArrowRight') { e.preventDefault(); openLightbox(currentLbIdx + 1); }
+          else if (e.key === 'ArrowLeft') { e.preventDefault(); openLightbox(currentLbIdx - 1); }
+          else if (e.key === 'Escape') { lb.classList.remove('open'); }
+          return;
+        }
+        const s5Rect = document.getElementById('s5').getBoundingClientRect();
+        if (s5Rect.top < window.innerHeight * 0.6 && s5Rect.bottom > window.innerHeight * 0.4) {
+          if (e.key === 'ArrowRight') { e.preventDefault(); scrollToFrame(currentFilmIdx + 1); }
+          else if (e.key === 'ArrowLeft') { e.preventDefault(); scrollToFrame(currentFilmIdx - 1); }
+        }
+      });
+
+      /* ---------------------------------
+         10. Stage 6 — Cat & Misha Signature Replay
+      --------------------------------- */
+      const talismanBtn = document.getElementById('talisman-btn');
+      const whisper = document.getElementById('cat-whisper');
+      const whispers = [
+        'мяу, котёнок',
+        'люблю тебя, Настяшечка',
+        'не удаляй смазанные кадры',
+        'мой самый родной человек',
+        'рядом с тобой спокойно'
+      ];
+      let wIdx = 0;
+
+      talismanBtn.addEventListener('click', () => {
+        whisper.textContent = whispers[wIdx % whispers.length];
+        wIdx++;
+        talismanBtn.classList.remove('purring');
+        const svg = talismanBtn.querySelector('svg');
+        svg.classList.remove('shimmer');
+        void talismanBtn.offsetWidth;
+        talismanBtn.classList.add('purring');
+        svg.classList.add('shimmer');
+        buzz([14, 24, 14]);
+        softPurr();
+        setTimeout(() => talismanBtn.classList.remove('purring'), 450);
+      });
+
+      const mishaSigBtn = document.getElementById('misha-sig-btn');
+      mishaSigBtn.addEventListener('click', () => {
+        animatePenSignature(mishaSig, '.msig-stroke', mishaNib, mishaHalo, null, true);
+        buzz(10);
+      });
+    })();
+  </script>
+</body>
+</html>
